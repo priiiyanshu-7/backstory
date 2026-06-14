@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./.venv/bin/python manage.py makemigrations store)",
+      "Bash(./.venv/bin/python manage.py migrate)"
+    ]
+  }
+}

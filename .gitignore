@@ -1,0 +1,12 @@
+node_modules/
+.vercel
+.DS_Store
+
+# Django backend
+.venv/
+__pycache__/
+*.pyc
+.env
+
+# Local SQLite data (production uses managed Postgres)
+data/

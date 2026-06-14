@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backstory — flow docs</title>
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+<style>
+  /* Share & access roster */
+  .modal.modal-share{max-width:580px}
+  .sp-label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;margin:16px 0 6px}
+  .sp-list{display:flex;flex-direction:column;gap:8px}
+  .sp-row{display:flex;align-items:center;gap:8px}
+  .sp-av{width:28px;height:28px;border-radius:50%;background:var(--sunk,#efece6);color:var(--muted);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .sp-id{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+  .sp-id small{color:var(--muted);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  /* selects in the roster + add-row: compact, consistent with inputs */
+  .sp-row select,.sp-add select{border:1px solid var(--line);border-radius:8px;padding:7px 8px;background:var(--paper);font-size:13px;margin:0}
+  .sp-role{flex:0 0 auto}
+  .sp-copy{font-size:11px;padding:6px 9px;flex:0 0 auto;white-space:nowrap}
+  /* override .modal input (width:100% + margin) so the add-row can flex/wrap */
+  .sp-add{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+  .sp-add input{margin-bottom:0;width:auto}
+  .sp-add #spEmail{flex:1 1 100%}
+  .sp-add #spName{flex:1 1 130px;min-width:0}
+  .sp-add #spRole{flex:1 1 auto}
+  .sp-add #spAdd{flex:0 0 auto}
+  .sp-linkinput{font-family:var(--mono);font-size:12px}
+  .modal-share .acts{margin-top:4px}
+</style>
+</head>
+<body>
+<div class="app" id="app" style="display:none">
+
+  <div id="homeView" style="display:none;flex-direction:column;min-height:0;flex:1">
+    <div class="topbar">
+      <div class="brand"><span class="logo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><g stroke="currentColor" stroke-width="1.3" opacity="0.5"><path d="M5 8L12 5L19 9M5 8L9 18M19 9L15 18M9 18L15 18M12 5L9 18"/></g><g fill="currentColor"><circle cx="5" cy="8" r="1.7"/><circle cx="19" cy="9" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></g><circle cx="12" cy="5" r="3" fill="var(--blue)"/><circle cx="12" cy="5" r="1.1" fill="#fff"/></svg></span>Backstory</div><div class="spacer"></div>
+      <div class="me-chip" id="meChipHome"><span class="av" id="meAvHome">?</span><span id="meNameHome">Set name</span></div>
+    </div>
+    <div class="home"><div class="home-inner" id="homeInner"></div></div>
+  </div>
+
+  <div id="wsView" style="display:none;flex-direction:column;min-height:0;flex:1">
+    <div class="topbar">
+      <button class="brand" id="brandBtn" aria-label="Backstory — back to projects"><span class="logo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><g stroke="currentColor" stroke-width="1.3" opacity="0.5"><path d="M5 8L12 5L19 9M5 8L9 18M19 9L15 18M9 18L15 18M12 5L9 18"/></g><g fill="currentColor"><circle cx="5" cy="8" r="1.7"/><circle cx="19" cy="9" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></g><circle cx="12" cy="5" r="3" fill="var(--blue)"/><circle cx="12" cy="5" r="1.1" fill="#fff"/></svg></span>Backstory<span class="crumb"> /</span></button>
+      <div class="proj-switch"><select id="projSel" aria-label="Project"></select><span class="ver" id="verBadge">—</span></div>
+      <div class="seg viewseg" id="viewSeg" role="tablist" aria-label="Canvas view">
+        <button data-view="flow" title="Flow map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7l3 9M16 7l-3 9"/></svg>Flow</button>
+        <button data-view="list" title="List"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>List</button>
+      </div>
+      <div class="spacer"></div>
+      <button class="editswitch" id="modeToggle" type="button" role="switch" aria-checked="false" title="Toggle edit mode"><span class="es-track"><span class="es-knob"></span></span><span class="es-text">Edit</span></button>
+      <span id="roleBadge" title="You have view-only access to this project" style="display:none;font-size:12px;font-weight:600;color:var(--muted);background:var(--sunk,#efece6);padding:5px 11px;border-radius:999px;border:1px solid rgba(20,20,18,0.10)">👁 Viewer</span>
+      <span class="bar-div"></span>
+      <button class="tbtn icon-tbtn" id="shareBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 13a4 4 0 0 0 5.6.6l3-3A4 4 0 0 0 12 5l-1.5 1.5"/><path d="M15 11a4 4 0 0 0-5.6-.6l-3 3A4 4 0 0 0 12 19l1.5-1.5"/></svg>Share</button>
+      <button class="iconbtn" id="exportBtn" title="Export to Markdown" aria-label="Export to Markdown"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M8 11l4 4 4-4M5 19h14"/></svg></button>
+      <div class="me-chip" id="meChip"><span class="av" id="meAv">?</span><span id="meName">Set name</span></div>
+    </div>
+    <div class="view-banner" id="viewBanner" style="display:none">You're in <b>View</b> mode — explore the map, open screens, leave comments. Switch to Edit to change the doc.</div>
+    <div class="body" id="bodyGrid">
+      <section class="main">
+        <div class="maptools" id="maintools"></div>
+        <div class="mainscroll" id="mainscroll"></div>
+      </section>
+      <aside class="drawer" id="drawer"></aside>
+    </div>
+  </div>
+
+</div>
+
+<div id="bootScreen" style="height:100vh;display:flex;align-items:center;justify-content:center;color:var(--faint);font-size:13px">Starting Backstory…</div>
+<div id="modalRoot"></div>
+<div class="toast" id="toast"></div>
+<script src="js/app.js"></script>
+</body>
+</html>

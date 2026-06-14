@@ -1,0 +1,16 @@
+/* Backstory — design tokens (warm paper, blue accent). Restyle from here. */
+:root{
+    --paper:#F4F2EC; --surface:#FFFFFF; --sunk:#F0EDE4;
+    --ink:#211F1A; --muted:#73716A; --faint:#A8A59B;
+    --line:#E7E2D6; --line-strong:#D8D2C2;
+    --primary:#2F6BDE; --primary-ink:#1E50B4;
+    --blue:#2F6BDE; --blue-soft:#DEE9FB; --blue-ink:#1E50B4;
+    --green:#4F7D60; --amber:#B07D2E; --amber-soft:#F6ECD6; --red:#BC4A3C;
+    --ring:rgba(47,107,222,0.5);
+    --shadow-sm:0 1px 2px rgba(60,40,20,0.05);
+    --shadow-md:0 2px 5px rgba(60,40,20,0.07),0 1px 2px rgba(60,40,20,0.04);
+    --radius:11px;
+    --mono:'SF Mono',ui-monospace,Menlo,Consolas,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif;
+    --serif:"Playfair Display",ui-serif,Georgia,"Times New Roman",serif;
+  }
